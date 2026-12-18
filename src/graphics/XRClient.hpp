@@ -22,6 +22,7 @@ namespace mars
                                              const utils::Quaternion &q) {}
             virtual void leftHandPoseUpdate(const utils::Vector &s,
                                             const utils::Quaternion &q) {}
+            virtual void rayPick(const utils::Vector &s, const utils::Vector &e) {}
         };
     }
 }

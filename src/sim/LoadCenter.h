@@ -30,6 +30,8 @@ namespace mars
             virtual ~LoadMeshInterface() {}
             virtual void getPhysicsFromMesh(NodeData *node) = 0;
             virtual std::vector<double> getMeshSize(const std::string &filename) = 0;
+            virtual void preloadMesh(const std::string &filename) {}
+            virtual void unloadMesh(const std::string &filename) {}
         };
 
 

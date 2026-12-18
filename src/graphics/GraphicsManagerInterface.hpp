@@ -60,6 +60,9 @@ namespace mars
             virtual void removeGraphicsUpdateInterface(GraphicsUpdateInterface *g) = 0;
             virtual unsigned long addDrawObject(const NodeData &snode,
                                                 bool activated = true) = 0;
+            virtual unsigned long addBackgroundObject(configmaps::ConfigMap &map,
+                                                      bool activated) {return 0;}
+            virtual void removeBackgroundObject(unsigned long id) {}
             virtual unsigned long getDrawID(const std::string &name) const = 0;
             virtual void removeDrawObject(unsigned long id) = 0;
             virtual void setDrawObjectPos(unsigned long id,
@@ -157,10 +160,10 @@ namespace mars
                                             double text_color[4]) = 0;
             virtual void setHUDElementLines(unsigned long id, std::vector<double> *v,
                                             double color[4]) = 0;
-            virtual void* getEngineWindow(unsigned long id) {};
-            virtual void* getEngineDevice(unsigned long id) {};
-            virtual void* getEngineRenderPass(unsigned long id) {};
-            virtual void* getEngineViewer() {};
+            virtual void* getEngineWindow(unsigned long id) {return 0;};
+            virtual void* getEngineDevice(unsigned long id) {return 0;};
+            virtual void* getEngineRenderPass(unsigned long id) {return 0;};
+            virtual void* getEngineViewer() {return 0;};
             virtual void* getQTWidget(unsigned long id) const = 0;
             virtual void showQTWidget(unsigned long id) = 0;
             virtual void addGuiEventHandler(GuiEventInterface *_guiEventHandler) = 0;
@@ -257,7 +260,7 @@ namespace mars
                                         char *buffer,
                                         int w, int h) {};
             virtual bool createManipulator(std::string name, ManipulatorClient *mi,
-                                           int windowMask = std::numeric_limits<int>::max()) {}
+                                           int windowMask = std::numeric_limits<int>::max()) {return false;}
             virtual void setManipulatorPose(std::string name,
                                             const utils::Vector &v,
                                             const utils::Quaternion &q) {};
@@ -265,7 +268,7 @@ namespace mars
                                              const utils::Vector &s) {};
             virtual void dirty() {};
             virtual bool getIntersection(unsigned long windowID, const utils::Vector &p,
-                                         const utils::Vector &dir, utils::Vector &pos) {}
+                                         const utils::Vector &dir, utils::Vector &pos) {return false;}
             virtual void addUVPointerClient(const std::string &node, UVPointerClient *cl) {}
 
             virtual void addXRClient(XRClient *c) {(void)c;}

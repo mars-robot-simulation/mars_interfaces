@@ -1,11 +1,7 @@
 #pragma once
 #include <string>
 
-#ifdef NO_TR1
 #include <functional>
-#else
-#include <tr1/functional>
-#endif
 
 namespace osgWidget
 {
@@ -33,11 +29,7 @@ namespace mars
             /**
              *  declaration for the binding for more sophisticated callback
              */
-#ifdef NO_TR1
             typedef std::function<void(double,double)> guiClickCallBackBind;
-#else
-            typedef std::tr1::function<void(double,double)> guiClickCallBackBind;
-#endif
 
             GraphicsGuiInterface() {}
             virtual ~GraphicsGuiInterface() {}
